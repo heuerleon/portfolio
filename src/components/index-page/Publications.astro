@@ -1,0 +1,39 @@
+---
+import { publications } from "./publications";
+
+const formatDate = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<section class="alt-section padding-section" id="publications">
+  <div class="container">
+    <div class="row">
+      <div class="column-centered">
+        <h2 class="section-heading">Publications</h2>
+      </div>
+    </div>
+    <div class="row padding-row x-axis-space-between y-axis-stretched">
+      <div class="column col-no-padding">
+        {publications.map((pub) => (
+          <a class="publication" href={pub.doiLink} target="_blank" rel="noreferrer" aria-label="DOI">
+            <h3>{pub.title}</h3>
+            <div class="publication-metadata">
+              {formatDate.format(new Date(pub.date))}
+              <span class="metadata-separator">/</span>
+              {pub.kind}
+              <span class="metadata-separator">/</span>
+              Authors:
+              <span class="publication-authors">{pub.authors.join(", ")}</span>
+            </div>
+            <p>{pub.abstract.slice(0, 500) + (pub.abstract.length > 500 ? "..." : "")}</p>
+            <span class="publication-doi" title="DOI">{pub.doi}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

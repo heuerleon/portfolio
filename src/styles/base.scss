@@ -162,6 +162,7 @@ body {
   color: var(--main-color);
   margin: 0;
   box-sizing: border-box;
+  font-family: var(--font-sans);
   font-size: 12pt;
 }
 
@@ -250,11 +251,6 @@ h4 {
   margin: 0;
 }
 
-body:lang(ko),
-.lang-switcher {
-  font-family: var(--font-sans), var(--font-korean), sans-serif;
-}
-
 img {
   max-width: 100%;
 }
@@ -275,10 +271,6 @@ p {
 
 .p-capped {
   max-width: 750px;
-}
-
-.p-no-margin {
-  margin: 0;
 }
 
 ul {

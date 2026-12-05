@@ -1,8 +1,10 @@
 # Portfolio
 
-Next.js App Router site, `next-intl` for i18n (`messages/*.json`), plain SCSS in `src/styles`
-(`base.scss` for elements and single-purpose classes, `layout.scss` for structure, `media.scss` for
-breakpoints).
+Astro site deployed to Vercel, English only. Pages are static except the contact endpoint
+(`src/pages/api/contact.ts`) and the catch-all redirect. Components are `.astro` with inline
+`<script>`s; React is only used for the contact form island and the pieces it needs (`Toast`,
+`Button`, `Icons`). Plain SCSS in `src/styles` (`base.scss` for elements and single-purpose classes,
+`layout.scss` for structure, `media.scss` for breakpoints).
 
 ## Comments
 

@@ -1,0 +1,72 @@
+---
+type Props = {
+  strings: string[];
+  typeSpeed?: number;
+  deleteSpeed?: number;
+  /** pause after a string is fully typed */
+  holdDelay?: number;
+  /** pause between deleting a string and typing the next */
+  nextDelay?: number;
+};
+
+const {
+  strings,
+  typeSpeed = 40,
+  deleteSpeed = 20,
+  holdDelay = 1500,
+  nextDelay = 100,
+} = Astro.props;
+---
+
+<span
+  class="typewriter-text"
+  aria-label={strings.join(", ")}
+  data-strings={JSON.stringify(strings)}
+  data-type-speed={typeSpeed}
+  data-delete-speed={deleteSpeed}
+  data-hold-delay={holdDelay}
+  data-next-delay={nextDelay}
+>
+  <span aria-hidden="true"></span>
+</span>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>(".typewriter-text")) {
+    const el = root.firstElementChild;
+    const strings: string[] = JSON.parse(root.dataset.strings ?? "[]");
+    if (!el || strings.length === 0) continue;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.textContent = strings[0];
+      continue;
+    }
+
+    const typeSpeed = Number(root.dataset.typeSpeed);
+    const deleteSpeed = Number(root.dataset.deleteSpeed);
+    const holdDelay = Number(root.dataset.holdDelay);
+    const nextDelay = Number(root.dataset.nextDelay);
+
+    let index = 0;
+    let length = 0;
+    let deleting = false;
+
+    const tick = () => {
+      const current = strings[index];
+      length += deleting ? -1 : 1;
+      el.textContent = current.slice(0, length);
+
+      if (!deleting && length === current.length) {
+        deleting = true;
+        window.setTimeout(tick, holdDelay);
+      } else if (deleting && length === 0) {
+        deleting = false;
+        index = (index + 1) % strings.length;
+        window.setTimeout(tick, nextDelay);
+      } else {
+        window.setTimeout(tick, deleting ? deleteSpeed : typeSpeed);
+      }
+    };
+
+    window.setTimeout(tick, typeSpeed);
+  }
+</script>

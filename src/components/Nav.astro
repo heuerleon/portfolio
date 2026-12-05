@@ -1,0 +1,41 @@
+---
+const navItems = [
+  { link: "/#top", label: "Home" },
+  { link: "/#about", label: "About Me" },
+  { link: "/#projects", label: "Projects" },
+  { link: "/#publications", label: "Publications" },
+  { link: "/#contact", label: "Contact" },
+];
+---
+
+<nav class="nav">
+  <div class="nav-top-bar">
+    <h4 class="style-headline">
+      <a href="/">heuer.ovh</a>
+    </h4>
+    <div class="nav-switcher">
+      <button type="button" aria-label="Toggle navigation">
+        <span class="top-line"></span>
+        <span class="middle-line"></span>
+        <span class="bottom-line"></span>
+      </button>
+    </div>
+  </div>
+  <ul>
+    {navItems.map(({ link, label }) => (
+      <li>
+        <a href={link}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".nav");
+  nav?.querySelector(".nav-switcher button")?.addEventListener("click", () => {
+    nav.classList.toggle("nav-visible");
+  });
+  nav?.querySelector("ul")?.addEventListener("click", () => {
+    nav.classList.remove("nav-visible");
+  });
+</script>

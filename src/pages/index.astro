@@ -1,14 +1,14 @@
-import { setRequestLocale } from "next-intl/server";
-import TopIntroduction from "@/components/index-page/TopIntroduction";
-import AboutMe from "@/components/index-page/AboutMe";
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Nav from "@/components/Nav.astro";
+import TerminalBackground from "@/components/index-page/TerminalBackground.astro";
+import TopIntroduction from "@/components/index-page/TopIntroduction.astro";
+import AboutMe from "@/components/index-page/AboutMe.astro";
+import Projects from "@/components/index-page/Projects.astro";
+import Publications from "@/components/index-page/Publications.astro";
 import ContactForm from "@/components/index-page/ContactForm";
-import Publications, {
-  publications,
-} from "@/components/index-page/Publications";
-import Projects from "@/components/index-page/Projects";
-import TerminalBackground from "@/components/index-page/TerminalBackground";
-import Footer from "@/components/Footer";
-import Nav from "@/components/Nav";
+import Footer from "@/components/Footer.astro";
+import { publications } from "@/components/index-page/publications";
 
 const personId = "https://heuer.ovh/#person";
 
@@ -51,38 +51,23 @@ const jsonLd = {
       identifier: pub.doi,
       url: pub.doiLink,
       author: pub.authors.map((name) =>
-        name === "Leon Heuer"
-          ? { "@id": personId }
-          : { "@type": "Person", name },
+        name === "Leon Heuer" ? { "@id": personId } : { "@type": "Person", name },
       ),
     })),
   ],
 };
+---
 
-export default async function Index({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  setRequestLocale(locale);
-
-  return (
-    <div>
-      <Nav />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <TerminalBackground />
-      <TopIntroduction />
-      <AboutMe />
-      <Projects />
-      <Publications />
-      <ContactForm />
-      <Footer />
-    </div>
-  );
-}
+<BaseLayout>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
+  <div>
+    <Nav />
+    <TerminalBackground />
+    <TopIntroduction />
+    <AboutMe />
+    <Projects />
+    <Publications />
+    <ContactForm client:visible />
+    <Footer />
+  </div>
+</BaseLayout>

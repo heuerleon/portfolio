@@ -1,71 +1,65 @@
-"use client";
+<canvas class="terminal-bg" aria-hidden="true"></canvas>
 
-import { useEffect, useRef } from "react";
-import { sectionArt } from "./sectionArt";
+<script>
+  import { sectionArt } from "./sectionArt";
 
-const CELL_W = 14;
-const CELL_H = 26;
-const GAP = 2;
+  const CELL_W = 14;
+  const CELL_H = 26;
+  const GAP = 2;
 
-const RADIUS = 430;
-const NARROW_RADIUS = 320;
-const NARROW_WIDTH = 800;
-const MAX_ALPHA = 0.1;
-const LEVELS = 16;
+  const RADIUS = 430;
+  const NARROW_RADIUS = 320;
+  const NARROW_WIDTH = 800;
+  const MAX_ALPHA = 0.1;
+  const LEVELS = 16;
 
-const ART_CELL_COLS = 2;
-const ART_FIT_SHARE = 1;
-const ART_ALPHA = 0.11;
-const ART_AMBIENT = 0.35;
-const ART_FADE = 400;
+  const ART_CELL_COLS = 2;
+  const ART_FIT_SHARE = 1;
+  const ART_ALPHA = 0.11;
+  const ART_AMBIENT = 0.35;
+  const ART_FADE = 400;
 
-const SCROLLED_PAST_SHARE = 0.6;
+  const SCROLLED_PAST_SHARE = 0.6;
 
-const IDLE_SPREAD = 0.18;
-const IDLE_SPEED = 32;
-const IDLE_TURN = 1.2;
-const IDLE_ARRIVED = 60;
-const IDLE_MIN_TRAVEL = 180;
+  const IDLE_SPREAD = 0.18;
+  const IDLE_SPEED = 32;
+  const IDLE_TURN = 1.2;
+  const IDLE_ARRIVED = 60;
+  const IDLE_MIN_TRAVEL = 180;
 
-const FOLLOW_RATE = 6;
-const FOLLOW_SPEED = 1000;
-const FOLLOW_SETTLED = 0.5;
+  const FOLLOW_RATE = 6;
+  const FOLLOW_SPEED = 1000;
+  const FOLLOW_SETTLED = 0.5;
 
-// Keep the push under the reach, or the glow moves against the cursor at an edge.
-const EDGE_PUSH = 200;
-const EDGE_REACH = 230;
+  // Keep the push under the reach, or the glow moves against the cursor at an edge.
+  const EDGE_PUSH = 200;
+  const EDGE_REACH = 230;
 
-function cellWeight(col: number, row: number) {
-  const n = Math.sin(col * 127.1 + row * 311.7) * 43758.5453;
-  return n - Math.floor(n);
-}
+  function cellWeight(col: number, row: number) {
+    const n = Math.sin(col * 127.1 + row * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
 
-function holdOffEdges(value: number, size: number) {
-  const fromStart = EDGE_PUSH * Math.exp(-value / EDGE_REACH);
-  const fromEnd = EDGE_PUSH * Math.exp(-(size - value) / EDGE_REACH);
-  return value + fromStart - fromEnd;
-}
+  function holdOffEdges(value: number, size: number) {
+    const fromStart = EDGE_PUSH * Math.exp(-value / EDGE_REACH);
+    const fromEnd = EDGE_PUSH * Math.exp(-(size - value) / EDGE_REACH);
+    return value + fromStart - fromEnd;
+  }
 
-function glowFalloff(dx: number, dy: number, radius: number) {
-  const distance = Math.hypot(dx, dy);
-  if (distance >= radius) return 0;
-  const t = 1 - distance / radius;
-  const smooth = t * t * (3 - 2 * t);
-  return smooth * smooth;
-}
+  function glowFalloff(dx: number, dy: number, radius: number) {
+    const distance = Math.hypot(dx, dy);
+    if (distance >= radius) return 0;
+    const t = 1 - distance / radius;
+    const smooth = t * t * (3 - 2 * t);
+    return smooth * smooth;
+  }
 
-type Art = { rows: string[]; cols: number };
+  type Art = { rows: string[]; cols: number };
 
-export default function TerminalBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvas = document.querySelector<HTMLCanvasElement>(".terminal-bg");
+  const ctx = canvas?.getContext("2d");
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
+  if (canvas && ctx) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const hero = document.getElementById("top");
@@ -347,23 +341,11 @@ export default function TerminalBackground() {
       pickTarget();
     };
 
-    const sizing = new ResizeObserver(resize);
-    sizing.observe(canvas);
+    new ResizeObserver(resize).observe(canvas);
     resize();
 
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("scroll", onScroll, { passive: true });
     document.addEventListener("pointerleave", onPointerLeave);
-
-    return () => {
-      sizing.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("pointerleave", onPointerLeave);
-      if (frameId) cancelAnimationFrame(frameId);
-      if (focusFrame) cancelAnimationFrame(focusFrame);
-    };
-  }, []);
-
-  return <canvas className="terminal-bg" ref={canvasRef} aria-hidden="true" />;
-}
+  }
+</script>

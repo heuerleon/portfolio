@@ -1,0 +1,72 @@
+---
+import { Image } from "astro:assets";
+import Typewriter from "@/components/Typewriter.astro";
+import Button from "@/components/Button";
+import SocialMediaContainer from "@/components/SocialMediaContainer/SocialMediaContainer.astro";
+import portrait from "@/assets/leon.jpg";
+
+const typewriterStrings = [
+  "Full-Stack Developer",
+  "Linux Enthusiast",
+  "Rust Enjoyer",
+  "Hobby gamer",
+];
+---
+
+<section class="full-height y-axis-centered" id="top">
+  <div class="container">
+    <div class="row x-axis-space-between y-axis-centered">
+      <div class="column col-3-double">
+        <p class="typewriter">
+          <Typewriter strings={typewriterStrings} />
+        </p>
+        <h1>Leon Heuer</h1>
+        <p>
+          Full-stack developer at Tesla in Berlin with end-to-end project ownership. Previously CS student and
+          software dev at Otto in Hamburg. Former Hanyang University student. I like coding in Rust and Kotlin.
+        </p>
+        <SocialMediaContainer />
+        <div>
+          <Button href="/#contact" primary large>Work With Me</Button>
+          <Button href="/#projects" large>Browse Projects</Button>
+        </div>
+      </div>
+      <div class="column col-3 hero-portrait">
+        <Image src={portrait} class="portrait-photo" alt="Photo of Leon Heuer" width={300} height={300} />
+      </div>
+    </div>
+  </div>
+  <a href="/#about" class="scroll-down" aria-label="Scroll down">
+    <span class="scroll-chevron"></span>
+    <span class="scroll-chevron"></span>
+    <span class="scroll-chevron"></span>
+  </a>
+</section>
+
+<script>
+  const HERO_LEAVING_SHARE = 0.12;
+
+  const hero = document.getElementById("top");
+  const scrollDown = hero?.querySelector(".scroll-down");
+
+  if (hero && scrollDown) {
+    let frame = 0;
+
+    // Measured against the hero, not the viewport: 100vh outruns the visible
+    // area on mobile while the browser chrome is showing.
+    const update = () => {
+      frame = 0;
+      const { top, height } = hero.getBoundingClientRect();
+      scrollDown.classList.toggle("scroll-down-hidden", top <= -height * HERO_LEAVING_SHARE);
+    };
+
+    update();
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+  }
+</script>

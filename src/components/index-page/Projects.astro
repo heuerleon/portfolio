@@ -1,0 +1,76 @@
+---
+import { GithubIcon } from "../Icons";
+
+type Project = {
+  title: string;
+  description: string;
+  stack: string[];
+  source: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "Portfolio",
+    description: "My self-made portfolio website you're currently looking at.",
+    stack: ["TypeScript", "Astro", "SCSS"],
+    source: "https://github.com/heuerleon/portfolio",
+  },
+  {
+    title: "osu!backup",
+    description:
+      'GUI based backupper for the game "osu!". Allows exporting your local player data and importing it conveniently on another machine.',
+    stack: ["C#"],
+    source: "https://github.com/heuerleon/osu-backup",
+  },
+  {
+    title: "SkyCave Island System",
+    description:
+      "An island system for the Minecraft server SkyCave. Allows creation and management of protected Islands with their own regions, members etc.",
+    stack: ["Java", "MongoDB", "Gradle"],
+    source: "https://github.com/skycavemc/island-system",
+  },
+  {
+    title: "SkyCave JobSystem",
+    description: "Plugin for the Minecraft Server SkyCave, providing Jobs with different advantages.",
+    stack: ["Kotlin", "MongoDB", "Gradle"],
+    source: "https://github.com/skycavemc/JobSystem",
+  },
+  {
+    title: "Minecraft GUI API",
+    description:
+      "MC GUI API is an API for creating graphical user interfaces using inventories in minecraft.",
+    stack: ["Java", "Gradle"],
+    source: "https://github.com/heuerleon/mcguiapi",
+  },
+];
+---
+
+<section class="padding-section" id="projects">
+  <div class="container">
+    <div class="row">
+      <div class="column-centered">
+        <h2 class="section-heading">Projects</h2>
+      </div>
+    </div>
+    <div class="row padding-row x-axis-space-between y-axis-stretched">
+      <div class="column col-no-padding">
+        <div class="projects-grid">
+          {projects.map((project) => (
+            <a class="project" href={project.source} target="_blank" rel="noreferrer" aria-label="Source code">
+              <h3 class="project-heading">
+                {project.title}
+                <span class="project-source" title="View on GitHub">
+                  <GithubIcon />
+                </span>
+              </h3>
+              <p>{project.description}</p>
+              <div class="project-stack">
+                {project.stack.map((item) => <span>{item}</span>)}
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

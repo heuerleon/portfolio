@@ -1,0 +1,27 @@
+---
+import SocialMediaContainer from "@/components/SocialMediaContainer/SocialMediaContainer.astro";
+import { ArrowRightIcon } from "@/components/Icons";
+---
+
+<section class="alt-section-dark" id="footer">
+  <div class="container">
+    <div class="row padding-row">
+      <div class="column-centered">
+        <SocialMediaContainer noTopMargin />
+        <span>Designed &amp; built by Leon Heuer</span>
+        <span>
+          <a href="https://github.com/heuerleon/portfolio" class="link" target="_blank" rel="noreferrer">
+            View on GitHub
+            <ArrowRightIcon />
+          </a>
+        </span>
+        <span class="light">
+          © {new Date().getFullYear()} Leon Heuer, All rights reserved | <a href="/legal">Legal Notice</a> | <a href="/privacy">Privacy Policy</a>
+        </span>
+        <span class="terminal-prompt" aria-hidden="true">
+          <span>leon@portfolio:~$</span> sudo shutdown -h now
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

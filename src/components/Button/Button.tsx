@@ -1,6 +1,5 @@
-import { Link } from "@/i18n/navigation";
 import styles from "./Button.module.scss";
-import { MouseEventHandler } from "react";
+import type { MouseEventHandler } from "react";
 
 type ButtonProps = {
   href?: string;
@@ -19,12 +18,12 @@ export default function Button({
 }: ButtonProps) {
   if (href) {
     return (
-      <Link
+      <a
         href={href}
         className={`${styles.btn} ${primary ? styles.btnPrimary : styles.btnAlt} ${large ? styles.btnLarge : ""}`}
       >
         {children}
-      </Link>
+      </a>
     );
   }
 

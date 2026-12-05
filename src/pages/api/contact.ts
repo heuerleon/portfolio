@@ -1,4 +1,5 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { APIRoute } from 'astro';
+import { CAPTCHA_SECRET, EMAIL_RECIPIENT, EMAIL_SENDER, RESEND_API_KEY } from 'astro:env/server';
 import { RateLimiterMemory } from 'rate-limiter-flexible';
 import { Resend } from 'resend';
 import { limits, type ContactFormRequestData } from '@/lib/contact';
@@ -9,12 +10,14 @@ const rateLimiter = new RateLimiterMemory({
   duration: 3600,
 });
 
-const captchaSecret = process.env.CAPTCHA_SECRET;
-const sender = process.env.EMAIL_SENDER;
-const recipient = process.env.EMAIL_RECIPIENT;
+export const prerender = false;
 
-export async function POST(req: NextRequest) {
-  const ip = ipAddress(req.headers);
+const captchaSecret = CAPTCHA_SECRET;
+const sender = EMAIL_SENDER;
+const recipient = EMAIL_RECIPIENT;
+
+export const POST: APIRoute = async ({ request }) => {
+  const ip = ipAddress(request.headers);
 
   try {
     await rateLimiter.consume(ip);
@@ -22,7 +25,7 @@ export async function POST(req: NextRequest) {
     return errorResponse({ message: 'Too many messages. Try again later.' }, 429);
   }
 
-  const body = await req.json();
+  const body = await request.json();
   const formData: ContactFormRequestData = body;
   const { name, subject, email, message, token } = formData;
 
@@ -49,10 +52,10 @@ export async function POST(req: NextRequest) {
     email,
     message
   )
-}
+};
 
 function errorResponse(error: object, status: number) {
-  return NextResponse.json(
+  return Response.json(
     { error: error },
     { status: status }
   )
@@ -89,7 +92,7 @@ async function checkCaptchaToken(token: string) {
 
 async function sendMail(sender: string, recipient: string, subject: string, name: string, email: string, message: string) {
   try {
-    const resend = new Resend(process.env.RESEND_API_KEY);
+    const resend = new Resend(RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
       from: sender,
       to: [recipient],
@@ -101,7 +104,7 @@ async function sendMail(sender: string, recipient: string, subject: string, name
     if (error) {
       return errorResponse({ message: 'Email failed to send', response: error }, 500);
     }
-    return NextResponse.json(
+    return Response.json(
       { data },
       { status: 200 }
     );

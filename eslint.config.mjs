@@ -1,12 +1,10 @@
-import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
-import nextTypescript from "eslint-config-next/typescript";
+import tseslint from "typescript-eslint";
+import astro from "eslint-plugin-astro";
 
-const eslintConfig = [
+export default [
   {
-    ignores: [".next/**", "out/**", "build/**", "next-env.d.ts"],
+    ignores: ["dist/**", ".astro/**", ".vercel/**"],
   },
-  ...nextCoreWebVitals,
-  ...nextTypescript,
+  ...tseslint.configs.recommended,
+  ...astro.configs.recommended,
 ];
-
-export default eslintConfig;
