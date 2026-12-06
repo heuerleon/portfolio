@@ -17,11 +17,7 @@
 }
 
 @media screen and (max-width: 800px) {
-  .padding-section {
-    padding: 90px 0;
-  }
-
-  .projects-grid {
+  .card-grid {
     grid-template-columns: 1fr;
   }
 

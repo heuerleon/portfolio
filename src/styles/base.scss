@@ -66,49 +66,9 @@
   --bg: var(--bg-dark);
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
-  }
-}
-
-@mixin shrink-margins($margin: 0) {
-  &:first-of-type {
-    margin-left: $margin !important;
-  }
-
-  &:last-of-type {
-    margin-right: $margin !important;
-  }
-}
-
-@mixin shrink-paddings-lr($padding: 0) {
-  &:first-of-type {
-    padding-left: $padding !important;
-  }
-
-  &:last-of-type {
-    padding-right: $padding !important;
-  }
-}
-
-@mixin shrink-paddings-tb($padding: 0) {
-  &:first-of-type {
-    padding-top: $padding !important;
-  }
-
-  &:last-of-type {
-    padding-bottom: $padding !important;
   }
 }
 
@@ -166,8 +126,7 @@ a {
 }
 
 a,
-a > *,
-.button {
+a > * {
   cursor: pointer;
 }
 
@@ -260,10 +219,6 @@ b {
   font-size: 0.8em;
 }
 
-.block {
-  display: block;
-}
-
 .spinner {
   animation: spin 1s linear infinite;
 }
@@ -294,55 +249,6 @@ b {
 
 .hidden {
   display: none !important;
-}
-
-#portrait {
-  position: relative;
-  box-shadow: var(--default-shadow);
-
-  &,
-  &::after,
-  img {
-    border-radius: var(--radius-lg);
-    transition: var(--trans-default);
-  }
-
-  img {
-    display: block;
-    width: 312px;
-    height: 312px;
-    filter: grayscale(100%);
-  }
-
-  &::after {
-    content: "";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom, var(--accent), var(--bg));
-    opacity: 0.3;
-  }
-
-  &:hover {
-    transform: scale(1.1);
-
-    img {
-      filter: grayscale(0%);
-    }
-
-    &::after {
-      opacity: 0;
-    }
-  }
-}
-
-.visible {
-  visibility: visible;
-  animation: fade-in var(--trans-anim);
 }
 
 .hero-tagline {
@@ -387,20 +293,9 @@ b {
   }
 }
 
-// Firefox drops background-clip: text on 3D-transformed elements, so the
-// gradient sits on a flat child of the face.
 .pencil-text-label {
   display: inline-block;
-  background: linear-gradient(90deg, var(--accent-light), var(--accent) 55%, var(--brand-600));
-  background-clip: text;
-  color: transparent;
-}
-
-.simple-bg {
-  background-image: url("../../public/simple-bg.svg");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  color: var(--accent);
 }
 
 #top {
@@ -429,14 +324,4 @@ b {
   a:hover {
     color: var(--accent);
   }
-
-  .social-media-container {
-    margin-top: 0;
-  }
-}
-
-.secondary-route-header {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
 }

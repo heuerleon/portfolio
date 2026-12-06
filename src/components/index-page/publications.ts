@@ -1,3 +1,5 @@
+import { rust, type StackItem } from "../techStack";
+
 export type Publication = {
   title: string;
   /** ISO date (YYYY-MM-DD) */
@@ -7,6 +9,7 @@ export type Publication = {
   doi: string;
   doiLink: string;
   kind: string;
+  stack: StackItem[];
 };
 
 export const publications: Publication[] = [
@@ -20,6 +23,7 @@ export const publications: Publication[] = [
     doi: "10.1145/3830438.3830958",
     doiLink: "https://doi.org/10.1145/3830438.3830958",
     kind: "Workshop Paper",
+    stack: [rust],
   },
   {
     title:
@@ -31,5 +35,6 @@ export const publications: Publication[] = [
     doi: "arXiv:2607.02744 [cs.SE]",
     doiLink: "https://doi.org/10.48550/arXiv.2607.02744",
     kind: "Bachelor's Thesis",
+    stack: [rust],
   },
 ];

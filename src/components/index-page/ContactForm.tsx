@@ -228,7 +228,7 @@ function ContactSection() {
                 Please enter a valid E-Mail address.
               </span>
             </div>
-            <div className="button-container">
+            <div>
               <Button primary>
                 {sending ? <LoaderIcon /> : <SendIcon />} Send message
               </Button>

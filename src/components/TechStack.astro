@@ -1,0 +1,16 @@
+---
+import type { StackItem } from "./techStack";
+
+type Props = { items: StackItem[] };
+
+const { items } = Astro.props;
+---
+
+<div class="tech-stack">
+  {items.map(({ name, icon }) => (
+    <svg role="img" aria-label={name} viewBox={icon.viewBox}>
+      <title>{name}</title>
+      <path d={icon.path} />
+    </svg>
+  ))}
+</div>

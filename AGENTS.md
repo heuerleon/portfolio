@@ -6,6 +6,8 @@ Astro site deployed to Vercel, English only. Pages are static except the contact
 `Button`, `Icons`). Plain SCSS in `src/styles` (`base.scss` for elements and single-purpose classes,
 `layout.scss` for structure, `media.scss` for breakpoints).
 
+Read `DESIGN.md` before changing anything visual, and follow it.
+
 ## Comments
 
 Comments are code: they have to be maintained, and most are stale the day they are written. Write

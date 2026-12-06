@@ -1,46 +1,82 @@
 ---
-import { GithubIcon } from "../Icons";
+import LinkCard from "../LinkCard.astro";
+import TechStack from "../TechStack.astro";
+import {
+  astro,
+  csharp,
+  gradle,
+  java,
+  kotlin,
+  mongodb,
+  scss,
+  type StackItem,
+  typescript,
+  typst,
+} from "../techStack";
 
 type Project = {
   title: string;
   description: string;
-  stack: string[];
+  year: number;
+  kind: string;
+  stack: StackItem[];
   source: string;
 };
 
 const projects: Project[] = [
   {
     title: "Portfolio",
-    description: "My self-made portfolio website you're currently looking at.",
-    stack: ["TypeScript", "Astro", "SCSS"],
+    description:
+      "My self-made portfolio website you're currently looking at. Static pages built with Astro, plus a contact form with captcha and rate limiting that sends mail through Resend.",
+    year: 2026,
+    kind: "Website",
+    stack: [typescript, astro, scss],
     source: "https://github.com/heuerleon/portfolio",
-  },
-  {
-    title: "osu!backup",
-    description:
-      'GUI based backupper for the game "osu!". Allows exporting your local player data and importing it conveniently on another machine.',
-    stack: ["C#"],
-    source: "https://github.com/heuerleon/osu-backup",
-  },
-  {
-    title: "SkyCave Island System",
-    description:
-      "An island system for the Minecraft server SkyCave. Allows creation and management of protected Islands with their own regions, members etc.",
-    stack: ["Java", "MongoDB", "Gradle"],
-    source: "https://github.com/skycavemc/island-system",
-  },
-  {
-    title: "SkyCave JobSystem",
-    description: "Plugin for the Minecraft Server SkyCave, providing Jobs with different advantages.",
-    stack: ["Kotlin", "MongoDB", "Gradle"],
-    source: "https://github.com/skycavemc/JobSystem",
   },
   {
     title: "Minecraft GUI API",
     description:
-      "MC GUI API is an API for creating graphical user interfaces using inventories in minecraft.",
-    stack: ["Java", "Gradle"],
+      "Java library for building menus from Minecraft inventories. Places items by slot or by row and column, attaches click and close handlers, and lays out menus from character patterns.",
+    year: 2026,
+    kind: "Library",
+    stack: [java, gradle],
     source: "https://github.com/heuerleon/mcguiapi",
+  },
+  {
+    title: "NAK Typst Template",
+    description:
+      "Officially approved template for Nordakademie transfer papers, written in Typst. Supports English and German, BibTeX bibliographies and AI documentation that meets NAK standards.",
+    year: 2025,
+    kind: "Template",
+    stack: [typst],
+    source: "https://github.com/heuerleon/nak-typst-template",
+  },
+  {
+    title: "osu!backup",
+    description:
+      'GUI tool for backing up local player data of the rhythm game "osu!". Exports the selected parts into one archive and imports it on another machine, skipping files that are already there.',
+    year: 2022,
+    kind: "Desktop app",
+    stack: [csharp],
+    source: "https://github.com/heuerleon/osu-backup",
+  },
+  {
+    title: "SkyCave JobSystem",
+    description:
+      "Players pick one of seven jobs, such as farmer or miner, and sell matching items at better prices. Daily, weekly and bulk delivery quests give extra rewards.",
+    year: 2021,
+    kind: "Minecraft plugin",
+    stack: [kotlin, mongodb, gradle],
+    source: "https://github.com/skycavemc/JobSystem",
+  },
+  {
+    title: "SkyCave Island System",
+    description:
+      "Lets players create protected islands from templates, trust members, set warps and ban visitors. Enforces per-island entity limits and builds on WorldGuard and FastAsyncWorldEdit.",
+    year: 2021,
+    kind: "Minecraft plugin",
+    stack: [java, mongodb, gradle],
+    source: "https://github.com/skycavemc/island-system",
   },
 ];
 ---
@@ -53,21 +89,18 @@ const projects: Project[] = [
       </div>
     </div>
     <div class="row padding-row x-axis-space-between y-axis-stretched">
-      <div class="column col-no-padding">
-        <div class="projects-grid">
+      <div class="column">
+        <div class="card-grid">
           {projects.map((project) => (
-            <a class="project" href={project.source} target="_blank" rel="noreferrer" aria-label="Source code">
-              <h3 class="project-heading">
-                {project.title}
-                <span class="project-source" title="View on GitHub">
-                  <GithubIcon />
-                </span>
-              </h3>
+            <LinkCard
+              href={project.source}
+              label={`${project.title} source code on GitHub`}
+              title={project.title}
+              meta={[String(project.year), project.kind]}
+            >
               <p>{project.description}</p>
-              <div class="project-stack">
-                {project.stack.map((item) => <span>{item}</span>)}
-              </div>
-            </a>
+              <TechStack items={project.stack} slot="footer" />
+            </LinkCard>
           ))}
         </div>
       </div>

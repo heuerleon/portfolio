@@ -12,13 +12,13 @@ import {
 import Toast, { type ToastVariant } from "./Toast";
 import styles from "./Toast.module.scss";
 
-export type ToastOptions = {
+type ToastOptions = {
   text: string;
   variant?: ToastVariant;
   duration?: number;
 };
 
-export type ToastControls = {
+type ToastControls = {
   showToast: (options: ToastOptions) => number;
   dismissToast: (id: number) => void;
 };

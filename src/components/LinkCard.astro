@@ -1,0 +1,29 @@
+---
+import { ExternalLinkIcon } from "./Icons";
+
+type Props = {
+  href: string;
+  label: string;
+  title: string;
+  meta: string[];
+};
+
+const { href, label, title, meta } = Astro.props;
+---
+
+<a class="link-card" href={href} target="_blank" rel="noreferrer" aria-label={label}>
+  <ExternalLinkIcon className="link-card-open-icon" />
+  <h3 class="link-card-heading">{title}</h3>
+  <div class="link-card-meta">
+    {meta.map((item, i) => (
+      <>
+        {i > 0 && <span class="meta-separator">/</span>}
+        {item}
+      </>
+    ))}
+  </div>
+  <slot />
+  <div class="link-card-footer">
+    <slot name="footer" />
+  </div>
+</a>
