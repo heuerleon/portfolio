@@ -454,8 +454,8 @@ section {
       a {
         display: block;
         padding: 1.4rem;
-        font-size: 1.7em;
-        font-weight: 500;
+        font-size: 1.8em;
+        font-weight: 600;
 
         &:hover {
           color: var(--accent);
@@ -533,6 +533,13 @@ section {
       display: block;
       opacity: 1;
     }
+
+    .top-line,
+    .middle-line,
+    .bottom-line {
+      height: 2.5px;
+    }
+
 
     .top-line {
       transform: translateY(9px) rotate(45deg);

@@ -13,7 +13,7 @@ const typewriterStrings = [
 ];
 ---
 
-<section class="full-height y-axis-centered" id="top">
+<section class="padding-section y-axis-centered adjust-to-nav" id="top">
   <div class="container">
     <div class="row x-axis-space-between y-axis-centered">
       <div class="column col-3-double">
@@ -31,42 +31,9 @@ const typewriterStrings = [
           <Button href="/#projects" large>Browse Projects</Button>
         </div>
       </div>
-      <div class="column col-3 hero-portrait">
+      <div class="column-right col-3 hero-portrait">
         <Image src={portrait} class="portrait-photo" alt="Photo of Leon Heuer" width={300} height={300} />
       </div>
     </div>
   </div>
-  <a href="/#about" class="scroll-down" aria-label="Scroll down">
-    <span class="scroll-chevron"></span>
-    <span class="scroll-chevron"></span>
-    <span class="scroll-chevron"></span>
-  </a>
 </section>
-
-<script>
-  const HERO_LEAVING_SHARE = 0.12;
-
-  const hero = document.getElementById("top");
-  const scrollDown = hero?.querySelector(".scroll-down");
-
-  if (hero && scrollDown) {
-    let frame = 0;
-
-    // Measured against the hero, not the viewport: 100vh outruns the visible
-    // area on mobile while the browser chrome is showing.
-    const update = () => {
-      frame = 0;
-      const { top, height } = hero.getBoundingClientRect();
-      scrollDown.classList.toggle("scroll-down-hidden", top <= -height * HERO_LEAVING_SHARE);
-    };
-
-    update();
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!frame) frame = requestAnimationFrame(update);
-      },
-      { passive: true },
-    );
-  }
-</script>

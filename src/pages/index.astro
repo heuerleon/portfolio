@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import Nav from "@/components/Nav.astro";
-import TerminalBackground from "@/components/index-page/TerminalBackground.astro";
 import TopIntroduction from "@/components/index-page/TopIntroduction.astro";
 import AboutMe from "@/components/index-page/AboutMe.astro";
 import Projects from "@/components/index-page/Projects.astro";
@@ -33,7 +32,6 @@ const jsonLd = {
       sameAs: [
         "https://github.com/heuerleon",
         "https://www.linkedin.com/in/leonheuer/",
-        "https://www.instagram.com/heuerleon/",
       ],
     },
     {
@@ -62,7 +60,6 @@ const jsonLd = {
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />
   <div>
     <Nav />
-    <TerminalBackground />
     <TopIntroduction />
     <AboutMe />
     <Projects />
