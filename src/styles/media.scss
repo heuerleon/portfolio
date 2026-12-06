@@ -1,12 +1,4 @@
 @media screen and (max-width: 800px) {
-  .scroll-to-top {
-    background-color: var(--bg-dark);
-    padding: 10px;
-    border-radius: var(--radius-sm);
-    right: 20px;
-    bottom: 20px;
-  }
-
   .nowrap {
     flex-wrap: wrap !important;
   }
@@ -25,15 +17,21 @@
 }
 
 @media screen and (max-width: 800px) {
-  .padding-section {
-    padding: 90px 0;
-  }
-
-  .projects-grid {
+  .card-grid {
     grid-template-columns: 1fr;
   }
 
   .contact-form {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav ul li {
+    transform: none;
+  }
+
+  .nav.nav-visible ul li {
+    transition-delay: 0ms;
   }
 }

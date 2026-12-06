@@ -1,15 +1,10 @@
 .btnPrimary {
-  background-color: var(--accent);
-  color: var(--main-color);
+  background-color: var(--main-color);
+  color: var(--bg-dark);
 
   &:hover {
-    background-color: var(--accent-light);
-    color: var(--main-color);
-  }
-
-  i {
-    margin-right: 10px;
-    cursor: pointer;
+    background-color: color-mix(in srgb, var(--main-color) 85%, var(--bg-dark));
+    color: var(--bg-dark);
   }
 }
 
