@@ -1,7 +1,7 @@
 import { limits, type ContactFormRequestData } from "@/lib/contact";
 import { useRef, useState } from "react";
 import { PUBLIC_CAPTCHA_KEY } from "astro:env/client";
-import Turnstile, { type BoundTurnstileObject } from "react-turnstile";
+import { Turnstile, type BoundTurnstileObject } from "react-turnstile";
 import Button from "../Button";
 import { MailIcon, DiscordIcon, LoaderIcon, SendIcon } from "../Icons";
 import { ToastProvider, useToasts } from "../Toast";
