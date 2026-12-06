@@ -29,7 +29,7 @@ shadows or durations.
 | Lines | `--bg-bright`, `--border-color` | Resting card borders; input outlines, outline buttons, hovered cards. |
 | Accent | `--accent`, `--accent-light`, `--accent-dark`, `--brand-*` | Hover colour, focus outline, hero tagline, link underline, card metadata line. |
 | Status | `--success-*`, `--error-*`, `--info-*`, `--warning-fg` | Toasts and form messages only. |
-| Radii | `--radius-sm` (8px), `--radius-md` (16px), `--radius-lg` (24px), `--radius-round` | Buttons and inputs; cards; large images; circles. |
+| Radii | `--radius` (8px), `--radius-round` | Cards, buttons, inputs and toasts; circles. |
 | Shadows | `--shadow-lighter`, `--shadow-light`, `--default-shadow` | Resting, hovered, prominent. |
 | Motion | `--trans-default` (200ms), `--trans-anim` (400ms) | Hover and state changes; overlays and appearing content. |
 | Layout | `--global-max-width` (1100px), `--gutter` (15px), `--nav-height` (60px) | |
@@ -83,7 +83,7 @@ shadows or durations.
 
 The only card on the site. The whole card is the link and opens in a new tab.
 
-- At rest: 2px `--bg-bright` border, faint `--bg-lighter` fill (25%), `--radius-md`.
+- At rest: 2px `--bg-bright` border, faint `--bg-lighter` fill (25%), `--radius`.
 - On hover or focus: `--border-color` border, 40% fill, `--shadow-light`. No movement.
 - Top-right: the open-in-new-tab icon in `--main-color`, hidden until hover (always shown at 0.6
   opacity on touch devices). It fades; it doesn't move.
@@ -97,17 +97,17 @@ The only card on the site. The whole card is the link and opens in a new tab.
 
 - Primary: `--main-color` fill with dark text. Alternative: transparent with a 2px `--main-color`
   border.
-- `--radius-sm`, 40px high (50px for `large` from 600px up), 0.8em text, weight 500. Hover adds
+- `--radius`, 40px high (50px for `large` from 600px up), 0.8em text, weight 500. Hover adds
   `--shadow-light`.
 
 ### Inputs
 
-- Faint `--bg-lighter` fill, 2px `--border-color` outline, `--radius-sm`. Hover raises the fill;
+- Faint `--bg-lighter` fill, 2px `--border-color` outline, `--radius`. Hover raises the fill;
   focus raises it further and turns the outline `--accent`.
 
 ### Toasts (`src/components/Toast`)
 
-- Status colours only, `--radius-sm`, fade and rise in from the bottom centre.
+- Status colours only, `--radius`, fade and rise in from the bottom centre.
 
 ### Icons
 

@@ -20,7 +20,7 @@
   flex-direction: column;
   padding: 20px;
   border: 2px solid var(--bg-bright);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius);
   background-color: color-mix(in srgb, var(--bg-lighter) 25%, transparent);
   transition: var(--trans-default);
 
@@ -499,7 +499,7 @@ textarea {
   display: block;
   color: var(--main-color);
   border: none;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   transition: var(--trans-default);
   box-shadow: var(--shadow-light);
   outline: 2px solid var(--border-color);
