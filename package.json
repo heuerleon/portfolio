@@ -32,6 +32,6 @@
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
     "sass": "^1.108.2",
-    "typescript": "^6"
+    "typescript": "^7"
   }
 }
