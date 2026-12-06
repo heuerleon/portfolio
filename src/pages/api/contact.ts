@@ -69,7 +69,7 @@ function validateFields({ name, subject, email, message }: ContactFormRequestDat
 }
 
 function isValidEmail(email: string) {
-  const regex = /[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+/;
+  const regex = /[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+/u;
   return regex.test(String(email).toLowerCase());
 }
 
@@ -84,8 +84,8 @@ async function checkCaptchaToken(token: string) {
 }
 
 async function sendMail(
-  sender: string,
-  recipient: string,
+  from: string,
+  to: string,
   subject: string,
   name: string,
   email: string,
@@ -94,8 +94,8 @@ async function sendMail(
   try {
     const resend = new Resend(RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
-      from: sender,
-      to: [recipient],
+      from,
+      to: [to],
       replyTo: email,
       subject: subject,
       text: `You received a message from ${name} (${email}):\n\n${message}`,

@@ -14,6 +14,11 @@ export default function ContactForm() {
   );
 }
 
+function isValidEmail(address: string) {
+  const regex = /[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+/u;
+  return regex.test(address.toLowerCase());
+}
+
 function ContactSection() {
   const siteKey = PUBLIC_CAPTCHA_KEY;
   const { showToast } = useToasts();
@@ -101,11 +106,6 @@ function ContactSection() {
 
   function validateFields() {
     return Boolean(subject && isValidEmail(email) && name && message && token);
-  }
-
-  function isValidEmail(email: string) {
-    const regex = /[^@ \t\r\n]+@[^@ \t\r\n]+\.[^@ \t\r\n]+/;
-    return regex.test(String(email).toLowerCase());
   }
 
   return (
