@@ -63,13 +63,25 @@ function ContactSection() {
       resetForm();
     } else {
       if (status === 400) {
-        showToast({ variant: "error", text: "Error processing your contact request. Please check your input." });
+        showToast({
+          variant: "error",
+          text: "Error processing your contact request. Please check your input.",
+        });
       } else if (status === 500) {
-        showToast({ variant: "error", text: "Error processing your contact request. There was an internal server error while sending your message. Please use another contact option." });
+        showToast({
+          variant: "error",
+          text: "Error processing your contact request. There was an internal server error while sending your message. Please use another contact option.",
+        });
       } else if (status === 429) {
-        showToast({ variant: "error", text: "You are sending too many messages. Please try again one hour later." });
+        showToast({
+          variant: "error",
+          text: "You are sending too many messages. Please try again one hour later.",
+        });
       } else {
-        showToast({ variant: "error", text: "Error processing your contact request. Please use another contact option." });
+        showToast({
+          variant: "error",
+          text: "Error processing your contact request. Please use another contact option.",
+        });
       }
       const responseBody: unknown = await response.json().catch(() => null);
       console.error(`Got status code ${status} with body:`, responseBody);
@@ -153,9 +165,7 @@ function ContactSection() {
                 maxLength={limits.email}
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                className={
-                  !isValidEmail(email) && sendAttempted ? "empty-input" : ""
-                }
+                className={!isValidEmail(email) && sendAttempted ? "empty-input" : ""}
               />
               <span>
                 {email.length}/{limits.email}
@@ -204,34 +214,24 @@ function ContactSection() {
                   theme="dark"
                 />
               )}
-              <span
-                className={`error-message ${
-                  token || !sendAttempted ? "hidden" : ""
-                }`}
-              >
+              <span className={`error-message ${token || !sendAttempted ? "hidden" : ""}`}>
                 You have to complete the captcha.
               </span>
               <span
                 className={`error-message ${
-                  (email && name && subject && message) || !sendAttempted
-                    ? "hidden"
-                    : ""
+                  (email && name && subject && message) || !sendAttempted ? "hidden" : ""
                 }`}
               >
                 Please fill in all fields.
               </span>
               <span
-                className={`error-message ${
-                  isValidEmail(email) || !sendAttempted ? "hidden" : ""
-                }`}
+                className={`error-message ${isValidEmail(email) || !sendAttempted ? "hidden" : ""}`}
               >
                 Please enter a valid E-Mail address.
               </span>
             </div>
             <div>
-              <Button primary>
-                {sending ? <LoaderIcon /> : <SendIcon />} Send message
-              </Button>
+              <Button primary>{sending ? <LoaderIcon /> : <SendIcon />} Send message</Button>
             </div>
           </form>
         </div>

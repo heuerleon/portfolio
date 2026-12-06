@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useCallback,
@@ -44,9 +43,7 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
 
   const dismissToast = useCallback((id: number) => {
     setToasts((current) =>
-      current.map((toast) =>
-        toast.id === id ? { ...toast, leaving: true } : toast,
-      ),
+      current.map((toast) => (toast.id === id ? { ...toast, leaving: true } : toast)),
     );
   }, []);
 
@@ -54,22 +51,14 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
     setToasts((current) => current.filter((toast) => toast.id !== id));
   }, []);
 
-  const controls = useMemo(
-    () => ({ showToast, dismissToast }),
-    [showToast, dismissToast],
-  );
+  const controls = useMemo(() => ({ showToast, dismissToast }), [showToast, dismissToast]);
 
   return (
     <ToastContext value={controls}>
       {children}
       <div className={styles.stack} role="status" aria-live="polite">
         {toasts.map((toast) => (
-          <ToastItem
-            key={toast.id}
-            toast={toast}
-            onDismiss={dismissToast}
-            onRemove={removeToast}
-          />
+          <ToastItem key={toast.id} toast={toast} onDismiss={dismissToast} onRemove={removeToast} />
         ))}
       </div>
     </ToastContext>

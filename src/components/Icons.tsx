@@ -5,11 +5,7 @@ type IconProps = SVGProps<SVGSVGElement> & {
   title?: string;
 };
 
-function SvgIcon({
-  title,
-  children,
-  ...props
-}: IconProps & { children: React.ReactNode }) {
+function SvgIcon({ title, children, ...props }: IconProps & { children: React.ReactNode }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
