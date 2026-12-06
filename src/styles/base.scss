@@ -6,9 +6,9 @@
   --nav-height: 60px;
   --gutter: 15px;
 
-  --shadow-lighter: 0 5px 20px rgba(0, 0, 0, 0.25);
-  --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.4);
-  --default-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lighter: 0 5px 20px rgba(6, 10, 16, 0.2);
+  --shadow-light: 0 5px 20px rgba(6, 10, 16, 0.3);
+  --default-shadow: 0 10px 20px rgba(6, 10, 16, 0.4);
 
   // ---------------------------- radii ---------------------------- //
   --radius-sm: 8px;
@@ -17,30 +17,30 @@
   --radius-round: 9999px;
 
   // ------------------------- brand scale ------------------------- //
-  --brand-50: #e1faff;
-  --brand-100: #cdf0ff;
-  --brand-200: #9fdefa;
-  --brand-300: #6dccf6;
-  --brand-400: #46bcf2;
-  --brand-500: #2cb2f1;
-  --brand-600: #0ea5e9;
-  --brand-700: #0098d7;
-  --brand-800: #0087c2;
-  --brand-900: #0075ac;
+  --brand-50: #e2f6fa;
+  --brand-100: #ceebf8;
+  --brand-200: #a3d7ee;
+  --brand-300: #77c4e6;
+  --brand-400: #56b2de;
+  --brand-500: #41a5d7;
+  --brand-600: #3096cb;
+  --brand-700: #2787b7;
+  --brand-800: #2076a2;
+  --brand-900: #1a658d;
 
   // ------------- surfaces, deepest to most elevated -------------- //
   // Neutrals carry a slight blue cast towards the brand hue. The tint grows
   // with each step so the raised surfaces read coolest.
-  --bg-dark: #050609;
-  --bg: #0a0c10;
-  --bg-light: #101319;
-  --bg-lighter: #171c23;
-  --bg-bright: #21272f;
+  --bg-dark: #07090d;
+  --bg: #0d1015;
+  --bg-light: #12171d;
+  --bg-lighter: #191f27;
+  --bg-bright: #232b33;
 
   // ---------------------------- text ----------------------------- //
-  --main-color: #f2f4f8;
-  --fg-lighter: #9ba3b2;
-  --border-color: #333b47;
+  --main-color: #e9ecf0;
+  --fg-lighter: #969fad;
+  --border-color: #323b46;
 
   // --------------------------- accent ---------------------------- //
   --accent-light: var(--brand-400);
@@ -49,13 +49,13 @@
   --accent-contrast: var(--bg-dark);
 
   // --------------------------- status ---------------------------- //
-  --success-bg: #12291c;
-  --success-fg: #6ee7b7;
-  --error-bg: #33161a;
-  --error-fg: #f87171;
-  --info-bg: #16222e;
-  --info-fg: #7dd3fc;
-  --warning-fg: #fbbf24;
+  --success-bg: #152a20;
+  --success-fg: #7bddb5;
+  --error-bg: #321a1c;
+  --error-fg: #ee7b79;
+  --info-bg: #182430;
+  --info-fg: #85ccef;
+  --warning-fg: #edba47;
 }
 
 .alt-section {
@@ -76,34 +76,10 @@
   }
 }
 
-@keyframes blink {
-  from,
-  to {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0;
-  }
-}
-
 @keyframes spin {
   to {
     transform: rotate(360deg);
   }
-}
-
-@mixin terminal-type {
-  font-family: var(--font-vt);
-  font-weight: normal;
-  line-height: normal;
-}
-
-@mixin terminal-caret {
-  content: "_";
-  animation: blink 700ms infinite;
-  margin-left: 5px;
-  font-weight: 700;
 }
 
 @mixin shrink-margins($margin: 0) {
@@ -369,17 +345,55 @@ b {
   animation: fade-in var(--trans-anim);
 }
 
-.typewriter {
-  @include terminal-type;
+.hero-tagline {
   text-transform: uppercase;
-  font-size: 1.6em;
+  font-size: 1.1em;
+  font-weight: 700;
   margin: 5px 0 10px;
   color: var(--accent);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
 }
 
-.typewriter::after {
-  @include terminal-caret;
+.pencil-text {
+  --face-height: 1.4em;
+  --face-angle: calc(360deg / var(--face-count));
+  --pencil-radius: calc(var(--face-height) / 2 / tan(var(--face-angle) / 2));
+  display: inline-block;
+  --pencil-turn-duration: 1200ms;
+  perspective: 800px;
+}
+
+.pencil-text-body {
+  display: inline-grid;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--pencil-radius))) rotateX(calc(var(--turns, 0) * var(--face-angle)));
+  transition: transform var(--pencil-turn-duration) cubic-bezier(0.45, 0.05, 0.25, 1);
+  will-change: transform;
+}
+
+.pencil-text-face {
+  grid-area: 1 / 1;
+  justify-self: start;
+  height: var(--face-height);
+  line-height: var(--face-height);
+  white-space: nowrap;
+  backface-visibility: hidden;
+  opacity: 0.3;
+  transition: opacity var(--pencil-turn-duration) ease-in-out;
+  transform: rotateX(calc(-1 * var(--face-index) * var(--face-angle))) translateZ(var(--pencil-radius));
+
+  &.active {
+    opacity: 1;
+  }
+}
+
+// Firefox drops background-clip: text on 3D-transformed elements, so the
+// gradient sits on a flat child of the face.
+.pencil-text-label {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--accent-light), var(--accent) 55%, var(--brand-600));
+  background-clip: text;
+  color: transparent;
 }
 
 .simple-bg {

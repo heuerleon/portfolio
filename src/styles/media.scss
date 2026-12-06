@@ -29,3 +29,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav ul li {
+    transform: none;
+  }
+
+  .nav.nav-visible ul li {
+    transition-delay: 0ms;
+  }
+}

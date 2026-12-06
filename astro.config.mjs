@@ -15,14 +15,6 @@ export default defineConfig({
       weights: ["100 900"],
       styles: ["normal"],
     },
-    {
-      name: "VT323",
-      cssVariable: "--font-vt",
-      provider: fontProviders.google(),
-      weights: [400],
-      styles: ["normal"],
-      fallbacks: ["monospace"],
-    },
   ],
   env: {
     schema: {

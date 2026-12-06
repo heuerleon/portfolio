@@ -110,7 +110,6 @@
   gap: 8px;
 
   span {
-    font-family: var(--font-vt);
     transition: var(--trans-default);
 
     &::after {
@@ -160,7 +159,6 @@
   align-self: start;
   font-size: 1.1em;
   transition: var(--trans-default);
-  font-family: var(--font-vt);
 }
 
 .publication-metadata {
@@ -435,30 +433,72 @@ section {
   z-index: 10;
   color: var(--main-color);
 
-  ul {
-    display: none;
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-dark);
     opacity: 0;
-    margin: 0;
-    padding: 0;
-    position: absolute;
+    visibility: hidden;
+    transition:
+      opacity var(--trans-anim),
+      visibility var(--trans-anim);
+  }
+
+  ul {
+    position: fixed;
     top: 30%;
     left: 50%;
+    min-width: 280px;
+    margin: 0;
+    padding: 0;
     transform: translate(-50%, -30%);
-    transition: var(--trans-default);
+    visibility: hidden;
+    transition: visibility var(--trans-anim);
 
     li {
       list-style: none;
-      margin: 0 0 15px;
-      transition: var(--trans-default);
+      margin: 0 0 8px;
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity var(--trans-default),
+        transform var(--trans-default);
 
       a {
         display: block;
-        padding: 1.4rem;
+        padding: 1rem 1.6rem;
         font-size: 1.8em;
         font-weight: 600;
 
+        span {
+          position: relative;
+          isolation: isolate;
+
+          &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0.36em -0.3em 0.26em -0.25em;
+            border-radius: 0.2em 0.5em 0.25em 0.4em / 0.35em 0.2em 0.4em 0.25em;
+            background-color: var(--border-color);
+            opacity: 0;
+            transform: rotate(-1.5deg);
+            transition: opacity var(--trans-default);
+          }
+        }
+
         &:hover {
-          color: var(--accent);
+          color: inherit;
+
+          span::before {
+            opacity: 1;
+          }
+        }
+
+        &[aria-current] span::before {
+          background-color: color-mix(in srgb, var(--accent) 60%, transparent);
+          opacity: 1;
         }
       }
     }
@@ -525,13 +565,19 @@ section {
   }
 
   &.nav-visible {
-    background-color: var(--bg-dark);
-    opacity: 0.9;
-    height: 100%;
+    &::before {
+      opacity: 0.92;
+      visibility: visible;
+    }
 
     ul {
-      display: block;
-      opacity: 1;
+      visibility: visible;
+
+      li {
+        opacity: 1;
+        transform: none;
+        transition-delay: calc(var(--item-index) * 40ms + 80ms);
+      }
     }
 
     .top-line,
@@ -539,7 +585,6 @@ section {
     .bottom-line {
       height: 2.5px;
     }
-
 
     .top-line {
       transform: translateY(9px) rotate(45deg);
