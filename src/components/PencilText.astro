@@ -1,0 +1,37 @@
+---
+type Props = {
+  faces: string[];
+  holdDelay?: number;
+};
+
+const { faces, holdDelay = 3200 } = Astro.props;
+---
+
+<span
+  class="pencil-text"
+  aria-label={faces.join(", ")}
+  data-hold-delay={holdDelay}
+  style={`--face-count: ${faces.length}`}
+>
+  <span class="pencil-text-body" aria-hidden="true">
+    {faces.map((face, index) => <span class:list={["pencil-text-face", { active: index === 0 }]} style={`--face-index: ${index}`}><span class="pencil-text-label">{face}</span></span>)}
+  </span>
+</span>
+
+<script>
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    for (const root of document.querySelectorAll<HTMLElement>(".pencil-text")) {
+      const body = root.firstElementChild as HTMLElement | null;
+      if (!body) continue;
+
+      const faces = [...body.children];
+      let turns = 0;
+      window.setInterval(() => {
+        faces[turns % faces.length].classList.remove("active");
+        turns += 1;
+        faces[turns % faces.length].classList.add("active");
+        body.style.setProperty("--turns", String(turns));
+      }, Number(root.dataset.holdDelay));
+    }
+  }
+</script>

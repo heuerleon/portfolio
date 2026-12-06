@@ -1,0 +1,39 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { InfoIcon } from "@/components/Icons";
+
+type Props = {
+  heading: string;
+  path: string;
+};
+
+const { heading, path } = Astro.props;
+---
+
+<BaseLayout title={`${heading} | Leon Heuer`}>
+  <div>
+    <section class="padding-section alt-section-dark adjust-to-nav">
+      <div class="row">
+        <div class="column-centered">
+          <p>
+            <a href="/">Home</a> / <a href={path}>{heading}</a>
+          </p>
+          <h1>{heading}</h1>
+          <p class="warning-message">
+            <InfoIcon /> The content of this site is only available in German.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="padding-section">
+      <div class="container">
+        <div class="row">
+          <div class="column-left" lang="de">
+            <slot />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

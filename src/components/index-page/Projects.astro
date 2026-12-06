@@ -1,0 +1,109 @@
+---
+import LinkCard from "../LinkCard.astro";
+import TechStack from "../TechStack.astro";
+import {
+  astro,
+  csharp,
+  gradle,
+  java,
+  kotlin,
+  mongodb,
+  scss,
+  type StackItem,
+  typescript,
+  typst,
+} from "../techStack";
+
+type Project = {
+  title: string;
+  description: string;
+  year: number;
+  kind: string;
+  stack: StackItem[];
+  source: string;
+};
+
+const projects: Project[] = [
+  {
+    title: "Portfolio",
+    description:
+      "My self-made portfolio website you're currently looking at. Static pages built with Astro. Contains a contact form with captcha and rate limiting that sends mail through Resend.",
+    year: 2026,
+    kind: "Website",
+    stack: [typescript, astro, scss],
+    source: "https://github.com/heuerleon/portfolio",
+  },
+  {
+    title: "Minecraft GUI API",
+    description:
+      "Java library for building menus from Minecraft inventories. Places items by slot or by row and column, attaches click and close handlers, lays out menus from predefined patterns.",
+    year: 2026,
+    kind: "Library",
+    stack: [java, gradle],
+    source: "https://github.com/heuerleon/mcguiapi",
+  },
+  {
+    title: "NAK Typst Template",
+    description:
+      "Officially approved template for Nordakademie transfer papers, written in Typst. Supports English and German, BibTeX bibliographies and AI documentation.",
+    year: 2025,
+    kind: "Template",
+    stack: [typst],
+    source: "https://github.com/heuerleon/nak-typst-template",
+  },
+  {
+    title: "osu!backup",
+    description:
+      'GUI tool for backing up local player data of the rhythm game "osu!". Exports the selected parts into one archive and imports it on another machine, respects existing files.',
+    year: 2022,
+    kind: "Desktop app",
+    stack: [csharp],
+    source: "https://github.com/heuerleon/osu-backup",
+  },
+  {
+    title: "SkyCave JobSystem",
+    description:
+      "Players pick one of seven jobs, such as farmer or miner, and sell matching items at better prices. Daily, weekly and bulk delivery quests give extra rewards.",
+    year: 2021,
+    kind: "Minecraft plugin",
+    stack: [kotlin, mongodb, gradle],
+    source: "https://github.com/skycavemc/JobSystem",
+  },
+  {
+    title: "SkyCave Island System",
+    description:
+      "Lets players create protected islands from templates, trust members, set warps and ban visitors. Enforces per-island entity limits and builds on WorldGuard and FastAsyncWorldEdit.",
+    year: 2021,
+    kind: "Minecraft plugin",
+    stack: [java, mongodb, gradle],
+    source: "https://github.com/skycavemc/island-system",
+  },
+];
+---
+
+<section class="padding-section" id="projects">
+  <div class="container">
+    <div class="row">
+      <div class="column">
+        <h2 class="section-heading">Projects</h2>
+      </div>
+    </div>
+    <div class="row padding-row x-axis-space-between y-axis-stretched">
+      <div class="column">
+        <div class="card-grid">
+          {projects.map((project) => (
+            <LinkCard
+              href={project.source}
+              label={`${project.title} source code on GitHub`}
+              title={project.title}
+              meta={[String(project.year), project.kind]}
+            >
+              <p>{project.description}</p>
+              <TechStack items={project.stack} slot="footer" />
+            </LinkCard>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

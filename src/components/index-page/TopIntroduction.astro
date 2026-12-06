@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets";
+import PencilText from "@/components/PencilText.astro";
+import Button from "@/components/Button";
+import SocialMediaContainer from "@/components/SocialMediaContainer/SocialMediaContainer.astro";
+import portrait from "@/assets/leon.jpg";
+
+const taglines = [
+  "Full-Stack Developer",
+  "Linux Enthusiast",
+  "Rust Enjoyer",
+  "Hobby gamer",
+];
+---
+
+<section class="padding-section y-axis-centered adjust-to-nav" id="top">
+  <div class="container">
+    <div class="row x-axis-space-between y-axis-centered">
+      <div class="column col-3-double">
+        <p class="hero-tagline">
+          <PencilText faces={taglines} />
+        </p>
+        <h1>Leon Heuer</h1>
+        <p>
+          Full-stack developer at Tesla in Berlin with end-to-end project ownership. Previously CS student and
+          software dev at Otto in Hamburg. Former Hanyang University student. I like coding in Rust and Kotlin.
+        </p>
+        <SocialMediaContainer />
+        <div>
+          <Button href="/#contact" primary large>Work With Me</Button>
+          <Button href="/#projects" large>Browse Projects</Button>
+        </div>
+      </div>
+      <div class="column-right col-3 hero-portrait">
+        <Image src={portrait} class="portrait-photo" alt="Photo of Leon Heuer" width={300} height={300} />
+      </div>
+    </div>
+  </div>
+</section>

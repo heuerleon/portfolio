@@ -1,0 +1,71 @@
+---
+const navItems = [
+  { link: "/#top", label: "Home" },
+  { link: "/#about", label: "About Me" },
+  { link: "/#projects", label: "Projects" },
+  { link: "/#publications", label: "Publications" },
+  { link: "/#contact", label: "Contact" },
+];
+---
+
+<nav class="nav">
+  <div class="nav-top-bar">
+    <h4 class="style-headline">
+      <a href="/">heuer.ovh</a>
+    </h4>
+    <div class="nav-switcher">
+      <button type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="top-line"></span>
+        <span class="middle-line"></span>
+        <span class="bottom-line"></span>
+      </button>
+    </div>
+  </div>
+  <ul>
+    {navItems.map(({ link, label }, index) => (
+      <li style={`--item-index: ${index}`}>
+        <a href={link}><span>{label}</span></a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".nav");
+  const toggle = nav?.querySelector<HTMLButtonElement>(".nav-switcher button");
+
+  const setOpen = (open: boolean) => {
+    nav?.classList.toggle("nav-visible", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+  };
+
+  toggle?.addEventListener("click", () => setOpen(!nav?.classList.contains("nav-visible")));
+  nav?.querySelector("ul")?.addEventListener("click", () => setOpen(false));
+
+  const linksBySectionId = new Map<string, HTMLAnchorElement>();
+  for (const link of nav?.querySelectorAll<HTMLAnchorElement>("ul a") ?? []) {
+    const id = new URL(link.href).hash.slice(1);
+    if (document.getElementById(id)) linksBySectionId.set(id, link);
+  }
+
+  const markCurrent = (id: string) => {
+    for (const [sectionId, link] of linksBySectionId) {
+      if (sectionId === id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+
+  // The zero-height band at mid-viewport means exactly one section intersects at a time.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) markCurrent(entry.target.id);
+      }
+    },
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+
+  for (const id of linksBySectionId.keys()) {
+    observer.observe(document.getElementById(id)!);
+  }
+</script>

@@ -1,0 +1,51 @@
+---
+import LinkCard from "../LinkCard.astro";
+import TechStack from "../TechStack.astro";
+import { publications } from "./publications";
+
+const ownName = "Leon Heuer";
+
+const formatDate = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+---
+
+<section class="alt-section padding-section" id="publications">
+  <div class="container">
+    <div class="row">
+      <div class="column">
+        <h2 class="section-heading">Publications</h2>
+      </div>
+    </div>
+    <div class="row padding-row x-axis-space-between y-axis-stretched">
+      <div class="column">
+        <div class="card-grid card-grid-single">
+          {publications.map((pub) => (
+            <LinkCard
+              href={pub.doiLink}
+              label={`${pub.title}, ${pub.kind}, on DOI`}
+              title={pub.title}
+              meta={[formatDate.format(new Date(pub.date)), pub.kind]}
+            >
+              <div class="publication-authors">
+                {pub.authors.map((author, i) => (
+                  <>
+                    {i > 0 && ", "}
+                    {author === ownName ? <strong>{author}</strong> : author}
+                  </>
+                ))}
+              </div>
+              <p class="publication-abstract">{pub.abstract}</p>
+              <div class="publication-footer" slot="footer">
+                <TechStack items={pub.stack} />
+                <span class="publication-doi">{pub.doi}</span>
+              </div>
+            </LinkCard>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

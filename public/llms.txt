@@ -6,7 +6,7 @@ Leon Heuer has been programming since the age of 10. He develops server-side Min
 
 ## Projects
 
-- [My portfolio](https://github.com/heuerleon/portfolio): This portfolio website, built with TypeScript, Next.js and SASS/SCSS.
+- [My portfolio](https://github.com/heuerleon/portfolio): This portfolio website, built with TypeScript, Astro and SASS/SCSS.
 - [osu!backup](https://github.com/heuerleon/osu-backup): GUI-based backupper for the game "osu!", written in C#. Exports local player data and imports it on another machine.
 - [SkyCave Island System](https://github.com/skycavemc/island-system): Island system for the Minecraft server SkyCave, written in Java with MongoDB. Creation and management of protected islands with regions and members.
 - [SkyCave JobSystem](https://github.com/skycavemc/JobSystem): Kotlin plugin for the Minecraft server SkyCave, providing jobs with different advantages.
@@ -23,4 +23,3 @@ Leon Heuer has been programming since the age of 10. He develops server-side Min
 - Discord: @haku2
 - GitHub: https://github.com/heuerleon
 - LinkedIn: https://www.linkedin.com/in/leonheuer/
-- Instagram: https://www.instagram.com/heuerleon/

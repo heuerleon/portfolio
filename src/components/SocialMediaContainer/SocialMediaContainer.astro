@@ -1,0 +1,19 @@
+---
+import styles from "./SocialMediaContainer.module.scss";
+import { GithubIcon, LinkedinIcon } from "../Icons";
+
+type Props = {
+  noTopMargin?: boolean;
+};
+
+const { noTopMargin } = Astro.props;
+---
+
+<div class:list={[styles.socialMediaContainer, noTopMargin && styles.noTopMargin]}>
+  <a href="https://github.com/heuerleon" target="_blank" rel="noreferrer" aria-label="GitHub profile">
+    <GithubIcon />
+  </a>
+  <a href="https://www.linkedin.com/in/leonheuer/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
+    <LinkedinIcon />
+  </a>
+</div>
