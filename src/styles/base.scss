@@ -270,7 +270,8 @@ b {
 .pencil-text-body {
   display: inline-grid;
   transform-style: preserve-3d;
-  transform: translateZ(calc(-1 * var(--pencil-radius))) rotateX(calc(var(--turns, 0) * var(--face-angle)));
+  transform: translateZ(calc(-1 * var(--pencil-radius)))
+    rotateX(calc(var(--turns, 0) * var(--face-angle)));
   transition: transform var(--pencil-turn-duration) cubic-bezier(0.45, 0.05, 0.25, 1);
   will-change: transform;
 }
@@ -284,7 +285,8 @@ b {
   backface-visibility: hidden;
   opacity: 0.3;
   transition: opacity var(--pencil-turn-duration) ease-in-out;
-  transform: rotateX(calc(-1 * var(--face-index) * var(--face-angle))) translateZ(var(--pencil-radius));
+  transform: rotateX(calc(-1 * var(--face-index) * var(--face-angle)))
+    translateZ(var(--pencil-radius));
 
   &.active {
     opacity: 1;

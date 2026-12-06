@@ -5,8 +5,8 @@ Source of [heuer.ovh](https://heuer.ovh), built with [Astro](https://astro.build
 ## Development
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 The site runs at [http://localhost:4321](http://localhost:4321).

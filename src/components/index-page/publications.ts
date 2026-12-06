@@ -14,20 +14,18 @@ export type Publication = {
 
 export const publications: Publication[] = [
   {
-    title:
-      "Functional State Machines in Rust: Typestate and Newtype Patterns (Experience Report)",
+    title: "Functional State Machines in Rust: Typestate and Newtype Patterns (Experience Report)",
     date: "2026-06-17",
     authors: ["Leon Heuer", "Falk Woldmann Lu", "Jan Haase"],
     abstract:
-      "We investigate the effects on code quality of the design patterns typestate and newtype in the language Rust, by conducting three case studies from production code, evaluated through expert interviews, static code analysis and benchmarks. The findings indicate that: (1) Typestate improves code faultlessness and testability, but comes at the cost of more boilerplate code and can degrade readability. Code with extensive branching logic and many invariants likely benefits most from the pattern. (2) Newtype combined with the \"Parse, don't validate\" principle improves code quality at a low cost and prevents invalid states at runtime.",
+      'We investigate the effects on code quality of the design patterns typestate and newtype in the language Rust, by conducting three case studies from production code, evaluated through expert interviews, static code analysis and benchmarks. The findings indicate that: (1) Typestate improves code faultlessness and testability, but comes at the cost of more boilerplate code and can degrade readability. Code with extensive branching logic and many invariants likely benefits most from the pattern. (2) Newtype combined with the "Parse, don\'t validate" principle improves code quality at a low cost and prevents invalid states at runtime.',
     doi: "10.1145/3830438.3830958",
     doiLink: "https://doi.org/10.1145/3830438.3830958",
     kind: "Workshop Paper",
     stack: [rust],
   },
   {
-    title:
-      "Benefits of Applying Software Design Patterns to Backend Rust Applications",
+    title: "Benefits of Applying Software Design Patterns to Backend Rust Applications",
     date: "2026-02-08",
     authors: ["Leon Heuer"],
     abstract:

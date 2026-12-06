@@ -13,7 +13,7 @@ Read `DESIGN.md` before changing anything visual, and follow it.
 Comments are code: they have to be maintained, and most are stale the day they are written. Write
 none by default.
 
-- Prefer a descriptive identifier over a comment. A comment that says *what* the code does is a
+- Prefer a descriptive identifier over a comment. A comment that says _what_ the code does is a
   rename waiting to happen.
 - Only write one for what the code genuinely cannot say: a browser quirk, a constraint tying two
   values together, a coupling to something in another file, or a decision whose obvious alternative

@@ -18,7 +18,7 @@ export type StackItem = { name: string; icon: StackIcon };
 const simpleIcon = ({ path }: SimpleIcon): StackIcon => ({ path, viewBox: "0 0 24 24" });
 // Simple Icons dropped the Java and C# marks over trademark requests
 const devicon = (svg: string): StackIcon => ({
-  path: svg.match(/ d="([^"]+)"/)![1],
+  path: svg.match(/ d="([^"]+)"/u)![1],
   viewBox: "0 0 128 128",
 });
 

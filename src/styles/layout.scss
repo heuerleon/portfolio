@@ -218,7 +218,7 @@ section {
   }
 }
 
-@media screen and (600px < width <=1000px) {
+@media screen and (600px < width <= 1000px) {
   .col-3,
   .col-3-double {
     width: 50%;
@@ -226,7 +226,7 @@ section {
   }
 }
 
-@media screen and (width <=1000px) {
+@media screen and (width <= 1000px) {
   .col-3,
   .col-3-double {
     max-width: 100%;
@@ -238,14 +238,14 @@ section {
   flex-wrap: nowrap;
 }
 
-@media screen and (500px < width <=800px) {
+@media screen and (500px < width <= 800px) {
   .row-on-smaller-screens {
     flex-direction: row;
     justify-content: space-evenly;
   }
 }
 
-@media screen and (width <=500px) {
+@media screen and (width <= 500px) {
   .row-on-smaller-screens {
     flex-direction: column;
     justify-content: center;
@@ -476,7 +476,6 @@ section {
   }
 }
 
-
 .error-message {
   color: var(--error-fg);
   font-size: 0.8em;
@@ -503,7 +502,7 @@ textarea {
   transition: var(--trans-default);
   box-shadow: var(--shadow-light);
   outline: 2px solid var(--border-color);
-    background-color: color-mix(in srgb, var(--bg-lighter) 40%, transparent);
+  background-color: color-mix(in srgb, var(--bg-lighter) 40%, transparent);
 
   &::placeholder {
     color: var(--fg-lighter);

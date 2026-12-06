@@ -22,17 +22,17 @@ is described here; if it doesn't fit, ask before inventing a new pattern.
 All values come from the custom properties in `src/styles/base.scss`. Don't write raw colours, radii,
 shadows or durations.
 
-| Group | Tokens | Use |
-| --- | --- | --- |
-| Surfaces | `--bg-dark`, `--bg`, `--bg-light`, `--bg-lighter`, `--bg-bright` | Deepest to most raised. Sections use `--bg`; `.alt-section` switches it to `--bg-light`. Raised fills mix `--bg-lighter` into transparency (`color-mix(... 25–80%, transparent)`). |
-| Text | `--main-color`, `--fg-lighter` | Body text and headings; metadata, placeholders and footnotes. |
-| Lines | `--bg-bright`, `--border-color` | Resting card borders; input outlines, outline buttons, hovered cards. |
-| Accent | `--accent`, `--accent-light`, `--accent-dark`, `--brand-*` | Hover colour, focus outline, hero tagline, link underline, card metadata line. |
-| Status | `--success-*`, `--error-*`, `--info-*`, `--warning-fg` | Toasts and form messages only. |
-| Radii | `--radius` (8px), `--radius-round` | Cards, buttons, inputs and toasts; circles. |
-| Shadows | `--shadow-lighter`, `--shadow-light`, `--default-shadow` | Resting, hovered, prominent. |
-| Motion | `--trans-default` (200ms), `--trans-anim` (400ms) | Hover and state changes; overlays and appearing content. |
-| Layout | `--global-max-width` (1100px), `--gutter` (15px), `--nav-height` (60px) | |
+| Group    | Tokens                                                                  | Use                                                                                                                                                                                |
+| -------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Surfaces | `--bg-dark`, `--bg`, `--bg-light`, `--bg-lighter`, `--bg-bright`        | Deepest to most raised. Sections use `--bg`; `.alt-section` switches it to `--bg-light`. Raised fills mix `--bg-lighter` into transparency (`color-mix(... 25–80%, transparent)`). |
+| Text     | `--main-color`, `--fg-lighter`                                          | Body text and headings; metadata, placeholders and footnotes.                                                                                                                      |
+| Lines    | `--bg-bright`, `--border-color`                                         | Resting card borders; input outlines, outline buttons, hovered cards.                                                                                                              |
+| Accent   | `--accent`, `--accent-light`, `--accent-dark`, `--brand-*`              | Hover colour, focus outline, hero tagline, link underline, card metadata line.                                                                                                     |
+| Status   | `--success-*`, `--error-*`, `--info-*`, `--warning-fg`                  | Toasts and form messages only.                                                                                                                                                     |
+| Radii    | `--radius` (8px), `--radius-round`                                      | Cards, buttons, inputs and toasts; circles.                                                                                                                                        |
+| Shadows  | `--shadow-lighter`, `--shadow-light`, `--default-shadow`                | Resting, hovered, prominent.                                                                                                                                                       |
+| Motion   | `--trans-default` (200ms), `--trans-anim` (400ms)                       | Hover and state changes; overlays and appearing content.                                                                                                                           |
+| Layout   | `--global-max-width` (1100px), `--gutter` (15px), `--nav-height` (60px) |                                                                                                                                                                                    |
 
 ## Typography
 

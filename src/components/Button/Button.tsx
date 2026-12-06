@@ -7,12 +7,7 @@ type ButtonProps = {
   children: React.ReactNode;
 };
 
-export default function Button({
-  href,
-  primary,
-  large,
-  children,
-}: ButtonProps) {
+export default function Button({ href, primary, large, children }: ButtonProps) {
   if (href) {
     return (
       <a
